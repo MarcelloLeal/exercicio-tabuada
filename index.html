@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabuada Online</title>
+</head>
+
+<body>
+    <h1>Cálculo de tabuada online</h1>
+    <fieldset>
+        <legend>Entrada de dados</legend>
+        <label for="numero">Qual número você deseja gerar a tabuada?</label>
+        <input type="number" id="numero" placeholder="Digite o número">
+    </fieldset>
+    <button type="submit" id="botao">Calcular</button>
+    <h2>Resultado</h2>
+    <ul id="lista"></ul>
+
+    <script>
+        const inputNumero = document.getElementById('numero')
+        const listaResultado = document.getElementById('lista')
+        const botaoCalcular = document.getElementById('botao')
+
+        botaoCalcular.addEventListener('click', () => {
+
+            listaResultado.innerHTML = ""
+            const numero = parseInt(inputNumero.value)
+
+            for (let i = 1; i <= 10; i++) {
+                const resultado = i * numero
+                const itemLista = document.createElement('li')
+                itemLista.textContent = `${i} x ${numero} = ${resultado}`
+                listaResultado.appendChild(itemLista)
+            }
+        })
+    </script>
+</body>
+
+</html>
